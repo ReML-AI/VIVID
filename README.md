@@ -53,7 +53,7 @@ This CLI framework reproduces all evaluation tracks described in the paper:
 We use a two-step evaluation setup with **GPT-4.1 as the judge**, and compare prompting strategies for judging:
 **Zero-shot, Demonstration, Chain-of-Thought, Aspect-based**. 
 
-In the paper, **Aspect-based Evaluation** shows the strongest alignment with human judgment (**Cohen’s κ = 0.792**), so this repo defaults to aspect-based judging. 
+**Aspect-based Evaluation** shows the strongest alignment with human judgment (**Cohen’s κ = 0.792**), so this repo defaults to aspect-based judging. 
 
 ### Human evaluation reference
 
