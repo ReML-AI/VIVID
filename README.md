@@ -59,6 +59,8 @@ We use a two-step evaluation setup with **GPT-4.1 as the judge**, and compare pr
 
 A manual evaluation on a random set of 200 samples reports strong agreement between two native Vietnamese annotators:
 **Cohen’s κ = 0.913** and **Pearson correlation = 0.912** on a 0–5 scale. 
+
+
 ---
 ### Method Overview 
 <img src="assets/figures/pipeline.png" width="850" />
