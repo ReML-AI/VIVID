@@ -7,7 +7,7 @@ Supports all benchmark tasks from the paper: generative explanation evaluation, 
 ---
 
 ## Table of Contents
-
+- [Benchmark & Method Overview](#benchmark--method-overview)
 - [Project Structure](#project-structure)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
