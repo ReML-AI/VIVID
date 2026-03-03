@@ -1,0 +1,11 @@
+{
+  "model": "gemini-2.5-flash",
+  "results": {
+    "topic_labeling": {
+      "note": "Results file not found — check lm_eval output manually."
+    },
+    "pattern_labeling": {
+      "note": "Results file not found — check lm_eval output manually."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+task: topic_labeling
+dataset_path: json
+dataset_kwargs:
+  field: test
+  data_files:
+    test: evaluation/discriminative/topic.json
+
+output_type: generate_until
+test_split: test
+
+doc_to_text: |
+   Bạn là chuyên gia ngôn ngữ. Dưới đây là một câu thành ngữ/tục ngữ: "{{input}}"
+
+   Nhiệm vụ của bạn là xác định câu này thuộc một trong các đặc điểm sau:
+   1. Tình yêu đôi lứa và hôn nhân
+      -Ví dụ: chẳng nên tình trước nghĩa sau, có con ta gả cho nhau thiệt gì (Lời an ủi của những cặp tình nhân không lấy được nhau)
+   2. Ca ngợi phẩm chất và đạo đức con người
+      -Ví dụ: cân quắc anh hùng ((Cân quắc là khăn bịt đầu của phụ nữ) Chỉ những phụ nữ có tài năng và chí khí hơn người.)
+   3. Phê phán và châm biếm các thói quen xấu, hành vi tiêu cực
+      -Ví dụ: ai biết uốn câu cho vừa miệng cá (Chê người khó tính đòi hỏi người khác phải chiều ý mình.)
+   4. Kinh nghiệm sống về sản xuất,lao động và thiên nhiên
+      -Ví dụ: ác tắm thì ráo, sáo tắm thì mưa ((Ác: quạ). Nhận định của nông dân về thời tiết.)
+   5. Các mối quan hệ xã hội, gia đình
+      -Ví dụ: ắm con chồng hơn bồng cháu ngoại (Khuyên những người vợ kế nên thương yêu con vợ trước.)
+   6. Triết lý và bài học về cách sống
+      -Ví dụ: con ruồi đậu nặng đồng cân (Ý nói: Không nên coi thường những việc nhỏ.)
+   7. Các chủ đề khác - (Chọn mục này nếu câu thành ngữ/tục ngữ không phù hợp với bất kỳ đặc điểm nào từ 1 đến 6).
+
+   Chỉ trả lời duy nhất một số (1-7).
+   Không giải thích, không thêm ký tự nào khác.
+
+# Map numeric labels in your dataset (1–7) to letters A–G
+doc_to_target: "correct_choice"
+
+generation_kwargs:
+  until:
+    - "\n"
+    - "\\n"
+    - "<s>"
+    - "</s>"
+  max_gen_toks: 10000
+
+metric_list:
+  - metric: exact_match

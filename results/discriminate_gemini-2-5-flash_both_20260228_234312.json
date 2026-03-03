@@ -1,0 +1,13 @@
+{
+  "model": "gemini-2.5-flash",
+  "results": {
+    "topic_labeling": {
+      "exact_match": 0.5,
+      "results_file": "/home/nhaatj/School/Factuality in Vietnamese Culture/VIVID_split/results/gemini-2.5-flash/results_2026-02-28T23-43-00.211991.json"
+    },
+    "pattern_labeling": {
+      "exact_match": "N/A",
+      "results_file": "/home/nhaatj/School/Factuality in Vietnamese Culture/VIVID_split/results/gemini-2.5-flash/results_2026-02-28T23-43-00.211991.json"
+    }
+  }
+}

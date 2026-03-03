@@ -1,0 +1,16 @@
+{
+  "test": [
+    {
+      "input": "cơm sung, cháo giền",
+      "correct_choice": "3"
+    },
+    {
+      "input": "Gội gió tắm mưa",
+      "correct_choice": "4"
+    },
+    {
+      "input": "Võng tía lọng đào",
+      "correct_choice": "2,3"
+    }
+  ]
+}

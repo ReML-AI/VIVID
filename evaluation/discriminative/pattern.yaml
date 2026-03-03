@@ -1,0 +1,47 @@
+task: pattern_labeling
+dataset_path: json
+dataset_kwargs:
+  field: test
+  data_files:
+    test: evaluation/discriminative/pattern.json
+
+output_type: generate_until
+test_split: test
+
+doc_to_text: |
+  Bạn là chuyên gia ngôn ngữ. Dưới đây là một câu thành ngữ/tục ngữ: "{{input}} 
+
+  Nhiệm vụ của bạn là xác định câu này thuộc **những đặc điểm nào** trong danh sách dưới đây. 
+  Kết quả trả về là danh sách số thứ tự đặc điểm, cách nhau bằng dấu phẩy (ví dụ: "1,3,5"). 
+  Nếu không thuộc đặc điểm nào, trả về chuỗi rỗng "".
+
+  Danh sách đặc điểm:
+  1. Là câu tục ngữ **không mang nghĩa bóng** (chỉ mang nghĩa đen/kỹ thuật). 
+    - Ví dụ: *Da đồng lông móc* (kinh nghiệm chọn trâu, không hàm ý sâu xa).
+  2. Có **từ Hán Việt** xuất hiện.
+    - Ví dụ: *Nhất tự vi sư, bán tự vi sư*.
+  3. Có từ **ít phổ biến, ít dùng** trong ngôn ngữ hiện đại.
+    - Ví dụ: *Am thanh cảnh vắng* (từ "am" nghĩa là chùa nhỏ).
+  4. Thể hiện kinh nghiệm dân gian xưa của người Việt Nam.
+    - Ví dụ: *Cấy thưa thừa thóc, cấy mau dốc bồ* (Một kinh nghiêm làm ruộng: cấy thưa thì năng suất cao. Tk . Lối canh tác cũ không chú ý kết hợp bón đủ các loại phân, lại cấy dày quá, nên cây lúa không đủ chất sẽ cho ít bông mẩy, thu hoạch thấp. Ngược lại, theo phương pháp khoa học mới, nếu cấy theo mật độ hợp lý, kết hợp chăm bón đầy đủ năng suất sẽ cao hơn hẳn.)
+  5. Mang sắc thái mỉa mai, châm biếm hoặc tiêu cực.
+    - Ví dụ: *Tốt mẽ khoe màu* (mỉa mai người chỉ hào nhoáng bề ngoài nhưng kém về thực chất) 
+
+  Chỉ trả lời bằng các số đặc điểm, sắp xếp theo thứ tự tăng dần, cách nhau bằng dấu phẩy.
+  Không giải thích, không thêm ký tự nào khác ngoài danh sách số.
+
+
+doc_to_target: "correct_choice"
+
+generation_kwargs:
+  until:
+    - "\n"
+    - "\\n"
+    - "<s>"
+    - "</s>"
+  max_gen_toks: 100  # enough for "1,2,3,5" style answers
+
+
+
+metric_list:
+  - metric: exact_match
